@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Minesweeper — Daily Board &amp; Three Difficulties</title>
+  <meta name="description" content="Modern, mobile-first client-only Minesweeper. Daily board, Beginner to Expert, flags, chording, best times and stats — no account, plays in your browser." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=20261223-c41d9e2" />
+  <link rel="stylesheet" href="src/styles/app.css?v=20261223-c41d9e2" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✸</span>
+        <div><div class="brand-name">Minesweeper</div><div class="brand-sub" id="mode-label">Daily board</div></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="stats-btn" class="icon-btn" aria-label="Statistics" title="Statistics">▦</button>
+        <button id="rules-btn" class="icon-btn" aria-label="How to play" title="How to play">?</button>
+        <button id="theme-btn" class="icon-btn" aria-label="Toggle light or dark theme" title="Theme">◐</button>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Sound">♪</button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" aria-label="Game mode">
+      <button class="mode-tab" data-mode="daily">Daily <span id="streak-badge" class="badge" hidden></span></button>
+      <button class="mode-tab" data-mode="beginner">Beginner</button>
+      <button class="mode-tab" data-mode="intermediate">Intermediate</button>
+      <button class="mode-tab" data-mode="expert">Expert</button>
+    </nav>
+
+    <section class="hud card">
+      <div class="hud-stat"><span class="hud-label">Mines</span><span class="hud-value" id="hud-mines">10</span></div>
+      <button id="face-btn" class="face-btn" aria-label="New game" title="New game">🙂</button>
+      <div class="hud-stat"><span class="hud-label">Time</span><span class="hud-value" id="hud-time">0:00</span></div>
+      <div class="hud-actions">
+        <button id="flag-mode-btn" class="btn btn-secondary btn-sm" aria-pressed="false">🚩 Flag mode</button>
+        <button id="new-btn" class="btn btn-primary btn-sm">New game</button>
+      </div>
+    </section>
+
+    <main class="board-scroll">
+      <div id="board" class="board" role="grid" aria-label="Minesweeper board"></div>
+      <div id="end-overlay" class="overlay" hidden>
+        <p class="end-title" id="end-title">Cleared! 🎉</p>
+        <p id="end-detail" class="end-detail"></p>
+        <div class="end-actions">
+          <button id="share-btn" class="btn btn-secondary">Share result</button>
+          <button id="again-btn" class="btn btn-primary">Play again</button>
+        </div>
+      </div>
+    </main>
+
+    <p class="hint-line" id="hint-line">Tap to reveal · long-press or Flag mode to flag · tap a satisfied number to chord</p>
+    <footer class="foot">Client-only — progress and stats stay in your browser.</footer>
+  </div>
+
+  <dialog id="rules-dialog" class="sheet">
+    <h2>How to play</h2>
+    <p>Reveal every square that doesn't hide a mine. A number tells you how many of its eight neighbors are mines.</p>
+    <ul>
+      <li><strong>Tap</strong> a square to reveal it. Your first tap is always safe and opens a clear area.</li>
+      <li><strong>Long-press</strong> (or right-click, or turn on <strong>Flag mode</strong>) to plant a flag where you believe a mine is.</li>
+      <li><strong>Chord:</strong> tap a revealed number whose flags already match it to reveal the rest of its neighbors at once. Fast, but a wrong flag will detonate.</li>
+      <li>Beginner 9×9 · 10 mines, Intermediate 16×16 · 40, Expert 30×16 · 99. Expert scrolls sideways on a phone.</li>
+      <li>The <strong>Daily</strong> board is the same for everyone; the marked center square is a safe opening. Clear it to build your streak.</li>
+    </ul>
+    <button class="btn btn-primary" data-close>Got it</button>
+  </dialog>
+
+  <dialog id="stats-dialog" class="sheet">
+    <h2>Statistics</h2>
+    <div id="stats-body"></div>
+    <button class="btn btn-primary" data-close>Close</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="src/app.js?v=20261223-c41d9e2"></script>
+</body>
+</html>

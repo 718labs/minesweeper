@@ -1,0 +1,42 @@
+# Minesweeper — Spec
+
+718labs game. Client-only, zero-build vanilla HTML/CSS/ES modules, GitHub Pages
+from `main` root at https://718labs.github.io/minesweeper/. No server
+components, no accounts; all state in `localStorage`.
+
+## Style
+Modeled on the Five Dice / Five Letters / Solitaire / Sudoku style guide: deep
+slate `#0F172A`, surface `#1E293B`, felt emerald `#10B981`, amber `#F59E0B`,
+Space Grotesk display, Inter body, JetBrains Mono numbers. Mobile-first,
+responsive, modern clean, a bit gamey. Light theme toggle included.
+Shared tokens in `src/styles/tokens.css`. Classic number colors, restyled.
+
+## Gameplay
+- Difficulties: Beginner 9×9 · 10 mines, Intermediate 16×16 · 40,
+  Expert 30×16 · 99. Board cells scale to fit the screen; Expert keeps a
+  minimum cell size and scrolls sideways on phones.
+- **First-click safe**: mines are placed after the first reveal, excluding the
+  clicked cell and its neighbors, so the opening always floods.
+- Flood reveal of zero regions; flags via long-press, right-click, or Flag
+  mode toggle for touch; **chording** on a satisfied number; mine counter,
+  timer, face button for new game; loss reveals all mines and marks wrong
+  flags; win auto-flags the rest.
+- **Daily board**: date-seeded (mulberry32), same board for everyone,
+  difficulty rotates by weekday, center 3×3 kept clear as the safe opening
+  (marked until first reveal); streak + solved dates in localStorage.
+- Best times and stats per difficulty (played/won/win %/best/average) in
+  localStorage; in-progress game saves and resumes.
+- Web Audio sounds with mute; rules and stats dialogs; share result.
+
+## Assets & caching
+CSS/JS URLs in `index.html` carry `?v=YYYYMMDD-<short-sha>`. **Bump the
+version on every CSS/JS change** so returning browsers don't serve stale
+assets (lesson from Five Dice, Dec 22, 2026).
+Favicons: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`,
+`icon-192.png` (PNG/ICO, not SVG-only).
+
+## Tests
+`npm test` — engine tests: presets, mine count/adjacency, first-click safety,
+flood, loss, flags, chord (right and wrong), win auto-flag, daily
+determinism, serialize round-trip.
+`npm run check` — syntax check.
