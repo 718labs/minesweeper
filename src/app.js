@@ -1,3 +1,4 @@
+import './pwa.js?v=20261223-e855c22';
 import {
   DIFFICULTIES, createGame, reveal, toggleFlag, chord,
   dailyConfig, serialize, deserialize,
