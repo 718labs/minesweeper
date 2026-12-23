@@ -24,3 +24,10 @@ test("service worker + index wiring", () => {
   assert.match(idx, /apple-mobile-web-app-capable/);
   assert.match(idx, /mobile-web-app-capable/);
 });
+
+test("rules include install instructions", () => {
+  const rules = read("index.html");
+  assert.match(rules, /Install on your phone/);
+  assert.match(rules, /Add to Home Screen/);
+  assert.match(rules, /works offline/);
+});
