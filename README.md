@@ -1,6 +1,6 @@
-# Minesweeper
+# Minefield
 
-Modern, mobile-first, client-only Minesweeper for the 718labs games suite.
+Modern, mobile-first, client-only Minefield for the 718labs games suite.
 
 **Play:** https://718labs.github.io/minesweeper/
 

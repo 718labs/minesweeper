@@ -1,7 +1,7 @@
 {
-  "name": "Minesweeper",
-  "short_name": "Minesweeper",
-  "description": "Daily Minesweeper board plus Beginner to Expert, flags, chording, and best times.",
+  "name": "Minefield",
+  "short_name": "Minefield",
+  "description": "Daily Minefield board plus Beginner to Expert, flags, chording, and best times.",
   "id": ".",
   "start_url": ".",
   "scope": ".",

@@ -1,4 +1,4 @@
-/* Minesweeper — app styles, modeled on Sudoku / Five Dice collection */
+/* Minefield — app styles, modeled on Sudoku / Five Dice collection */
 html[data-theme="light"]{
   --color-bg:#F1F5F9;--color-surface:#FFFFFF;--color-surface-elevated:#E2E8F0;
   --color-border:#CBD5E1;--color-ivory:#0F172A;--color-muted:#64748B;

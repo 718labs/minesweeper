@@ -1,8 +1,12 @@
-# Minesweeper — Spec
+# Minefield — Spec
 
 718labs game. Client-only, zero-build vanilla HTML/CSS/ES modules, GitHub Pages
 from `main` root at https://718labs.github.io/minesweeper/. No server
 components, no accounts; all state in `localStorage`.
+
+Display name is **Minefield** (renamed Dec 24, 2026). The URL stays
+`/minesweeper/` and the repo stays `718labs/minesweeper` so existing
+installs, bookmarks, and saved stats keep working.
 
 ## Style
 Modeled on the Five Dice / Five Letters / Solitaire / Sudoku style guide: deep
@@ -47,7 +51,7 @@ determinism, serialize round-trip.
 - `sw.js`: precaches the app shell (index, versioned CSS/JS, manifest,
   icons); cache-first static assets, network-first navigation with cache
   fallback; `skipWaiting`/`clients.claim`; old caches deleted on activate.
-- Cache name is tied to the asset version (`?v=20261223-c8dbee5` in
+- Cache name is tied to the asset version (`?v=20261224-mf01` in
   `index.html`): **bump the asset version and the `sw.js` CACHE name
   together** on every CSS/JS change, or installed PWAs keep stale assets.
 - Install affordance:

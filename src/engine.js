@@ -1,4 +1,4 @@
-// Minesweeper engine — pure logic, no DOM. Client-only.
+// Minefield engine — pure logic, no DOM. Client-only.
 
 export const DIFFICULTIES = {
   beginner:     { label: 'Beginner',     rows: 9,  cols: 9,  mines: 10 },

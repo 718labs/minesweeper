@@ -35,8 +35,8 @@ function showHint(mode) {
   text.style.flex = "1";
   text.textContent =
     mode === "ios"
-      ? "Install Minesweeper: tap Share, then Add to Home Screen."
-      : "Install Minesweeper for full-screen, offline play.";
+      ? "Install Minefield: tap Share, then Add to Home Screen."
+      : "Install Minefield for full-screen, offline play.";
   bar.appendChild(text);
   if (mode === "prompt") {
     const btn = document.createElement("button");

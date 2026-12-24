@@ -5,6 +5,8 @@ const root = new URL("../", import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), "utf8");
 test("manifest is installable-shaped", () => {
   const m = JSON.parse(read("manifest.webmanifest"));
+  assert.equal(m.name, "Minefield");
+  assert.equal(m.short_name, "Minefield");
   assert.equal(m.display, "standalone");
   assert.equal(m.start_url, ".");
   assert.equal(m.scope, ".");

@@ -1,4 +1,4 @@
-import './pwa.js?v=20261223-c8dbee5';
+import './pwa.js?v=20261224-mf01';
 import {
   DIFFICULTIES, createGame, reveal, toggleFlag, chord,
   dailyConfig, serialize, deserialize,
@@ -351,7 +351,7 @@ document.querySelectorAll('[data-close]').forEach(b =>
   b.addEventListener('click', () => b.closest('dialog').close()));
 $('#share-btn').addEventListener('click', async () => {
   const label = mode === 'daily' ? `Daily ${todayStr()}` : DIFFICULTIES[game.difficulty].label;
-  const text = `Minesweeper ${label} cleared in ${fmt(currentElapsed())} 💣 https://718labs.github.io/minesweeper/`;
+  const text = `Minefield ${label} cleared in ${fmt(currentElapsed())} 💣 https://718labs.github.io/minesweeper/`;
   try {
     if (navigator.share) await navigator.share({ text });
     else { await navigator.clipboard.writeText(text); toast('Result copied'); }

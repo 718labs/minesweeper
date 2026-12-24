@@ -1,14 +1,14 @@
-// minesweeper service worker. Cache version is tied to the asset version in
-// index.html (?v=20261223-c8dbee5); bump both together on CSS/JS changes.
-const CACHE = "minesweeper-20261223-c8dbee5";
+// Minefield service worker (URL/repo remain minesweeper). Cache version is tied to the asset version in
+// index.html (?v=20261224-mf01); bump both together on CSS/JS changes.
+const CACHE = "minefield-20261224-mf01";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./src/styles/tokens.css?v=20261223-c8dbee5",
-  "./src/styles/app.css?v=20261223-c8dbee5",
-  "./src/app.js?v=20261223-c8dbee5",
-  "./src/pwa.js?v=20261223-c8dbee5",
+  "./src/styles/tokens.css?v=20261224-mf01",
+  "./src/styles/app.css?v=20261224-mf01",
+  "./src/app.js?v=20261224-mf01",
+  "./src/pwa.js?v=20261224-mf01",
   "./src/engine.js",
   "./favicon.ico",
   "./favicon-32.png",
